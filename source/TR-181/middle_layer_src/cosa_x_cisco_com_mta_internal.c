@@ -533,8 +533,8 @@ CosaMTAInitializeEthWanProvDhcpOption
 
 #define MTA_DHCP_ENABLED 0
 #define MTA_DHCP_DISABLED 1
-#define MAX_TIMEOUT_MTA_DHCP_ENABLED 60
-#define MAX_TIMEOUT_MTA_DHCP_DISABLED 300
+//MAX_TIMEOUT_MTA_DHCP_DISABLED is 1 and MAX_TIMEOUT_MTA_DHCP_ENABLED is 2 when unitTestDockerSupport is enabled
+//MAX_TIMEOUT_MTA_DHCP_DISABLED is 300 and MAX_TIMEOUT_MTA_DHCP_ENABLED is 60 when unitTestDockerSupport is not enabled
 int checkIfDefMtaDhcpOptionEnabled()
 {
 	char ipv4Primary[16] , ipv6Primary[16],ip4Sec[16] , ipv6Sec[16] ; 
@@ -653,7 +653,7 @@ void * Mta_Sysevent_thread_Dhcp_Option( void * hThisObject)
      }
  }
 
-  while (1)
+  do
   {
 
     namelen = sizeof(name);
@@ -696,7 +696,7 @@ void * Mta_Sysevent_thread_Dhcp_Option( void * hThisObject)
             }
         }
     }
-  }
+  }while(FOREVER); //FOREVER is 0 when unitTestDockerSupport is enabled, else FOREVER is 1.
 }
 
 ANSC_STATUS CosaMTALineTableInitialize
@@ -1253,7 +1253,7 @@ void * Mta_Sysevent_thread(void *  hThisObject)
          }
 #endif
 
-        while (1)
+        do
         {
 
           	namelen = sizeof(name);
@@ -1306,8 +1306,8 @@ void * Mta_Sysevent_thread(void *  hThisObject)
                                 CosaMTAInitializeEthWanProv(pMyObject);
                             }
                         }
-                }
-        }
+                }      
+        }while(FOREVER);
 
 
 

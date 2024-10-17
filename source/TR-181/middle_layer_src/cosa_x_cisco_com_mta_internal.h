@@ -137,6 +137,28 @@ CosaSetMTAHal
     (
         PCOSA_MTA_ETHWAN_PROV_INFO  pmtaethpro
     );
-
+    
+ANSC_STATUS CosaMTALineTableInitialize
+    (
+        ANSC_HANDLE                 hThisObject
+    );
+   
+    
+ANSC_STATUS
+CosaMTAInitializeEthWanProv
+    (
+        ANSC_HANDLE                 hThisObject
+    );
+ANSC_STATUS
+CosaMTAInitializeEthWanProvDhcpOption
+    (
+        ANSC_HANDLE                 hThisObject
+    );
+ANSC_STATUS ConverStr2Hex(unsigned char buffer[]);
+int getMaxCount();
+int checkIfDefMtaDhcpOptionEnabled();
+void WaitForDhcpOption();
+void * Mta_Sysevent_thread(void *  hThisObject);
+void * Mta_Sysevent_thread_Dhcp_Option( void * hThisObject);
 #endif
 // #endif

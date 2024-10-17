@@ -420,3 +420,389 @@ int CosaDmlTR104DataSet(char* pString,int bootup);
 #endif /* _COSA_MTA_DML_H */
 
 // #endif /* CONFIG_TI_PACM */
+BOOL
+LineTable_GetParamIntValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        int*                        pInt
+    );
+
+BOOL
+LineTable_SetParamIntValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        int                         iValue
+    );
+
+BOOL
+LineTable_SetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG                       uValue
+    );
+
+BOOL
+LineTable_SetParamStringValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        char*                       pString
+    );
+
+ULONG
+LineTable_Commit
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+ULONG
+LineTable_Rollback
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+BOOL
+LineTable_Validate
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       pReturnParamName,
+        ULONG*                      puLength
+    );
+
+BOOL
+VQM_Validate
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       pReturnParamName,
+        ULONG*                      puLength
+    );
+
+ULONG
+VQM_Commit
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+ULONG
+VQM_Rollback
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+BOOL
+Dect_GetParamIntValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        int*                        pInt
+    );
+
+BOOL
+Dect_Validate
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       pReturnParamName,
+        ULONG*                      puLength
+    );
+
+ULONG
+Dect_Commit
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+ULONG
+Dect_Rollback
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+BOOL
+Handsets_GetParamIntValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        int*                        pInt
+    );
+
+BOOL
+Handsets_GetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG*                      puLong
+    );
+
+BOOL
+Handsets_SetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL                        bValue
+    );
+
+BOOL
+Handsets_SetParamIntValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        int                         iValue
+    );
+
+BOOL
+Handsets_SetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG                       uValue
+    );
+
+BOOL
+Handsets_Validate
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       pReturnParamName,
+        ULONG*                      puLength
+    );
+
+ULONG
+Handsets_Rollback
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+ULONG
+LineTable_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+
+ULONG
+Calls_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ULONG
+ServiceClass_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ULONG
+ServiceFlow_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ULONG
+Handsets_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ULONG
+DSXLog_GetEntryCount
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ANSC_HANDLE
+LineTable_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+ANSC_HANDLE
+Calls_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+ANSC_HANDLE
+ServiceClass_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+
+ANSC_HANDLE
+ServiceFlow_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+ANSC_HANDLE
+Handsets_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+ANSC_HANDLE
+DSXLog_GetEntry
+    (
+        ANSC_HANDLE                 hInsContext,
+        ULONG                       nIndex,
+        ULONG*                      pInsNumber
+    );
+BOOL
+LineTable_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+VQM_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+ServiceFlow_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+DSXLog_GetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG*                      puLong
+    );
+BOOL
+LineTable_GetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG*                      puLong
+    );
+BOOL
+LineTable_SetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL                        bValue
+    );
+BOOL
+Calls_IsUpdated
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+ULONG
+Calls_Synchronize
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+BOOL
+VQM_SetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL                        bValue
+    );
+BOOL
+Calls_GetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG*                      puLong
+    );
+BOOL
+ServiceClass_IsUpdated
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+BOOL
+DSXLog_IsUpdated
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+BOOL
+Handsets_IsUpdated
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+BOOL
+ServiceFlow_IsUpdated
+    (
+        ANSC_HANDLE                 hInsContext
+    );
+char* getRequestorString();
+
+ULONG VoiceService_GetParamStringValue(
+    ANSC_HANDLE hInsContext,
+    char* ParamName,
+    char* pValue,
+    ULONG* pUlSize
+);
+
+ULONG
+DSXLog_GetParamStringValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        char*                       pValue,
+        ULONG*                      pUlSize
+    );
+
+BOOL
+Calls_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+Dect_GetParamUlongValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        ULONG*                      puLong
+    );
+BOOL
+Dect_SetParamStringValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        char*                       pString
+    );
+BOOL
+Dect_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+Dect_SetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL                        bValue
+    );
+BOOL
+Handsets_GetParamBoolValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        BOOL*                       pBool
+    );
+BOOL
+Handsets_SetParamStringValue
+    (
+        ANSC_HANDLE                 hInsContext,
+        char*                       ParamName,
+        char*                       pString
+    );
+ULONG
+Handsets_Commit
+    (
+        ANSC_HANDLE                 hInsContext
+    );
