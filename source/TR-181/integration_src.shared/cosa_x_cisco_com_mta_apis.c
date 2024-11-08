@@ -1434,8 +1434,12 @@ ANSC_STATUS UpdateJsonParamLegacy
 				 {
 					 cJSON_ReplaceItemInObject(partnerObj, pKey, cJSON_CreateString(pValue));
 					 cJsonOut = cJSON_Print(json);
-					 CcspTraceWarning(( "Updated json content is %s\n", cJsonOut));
-					 configUpdateStatus = writeToJson(cJsonOut, PARTNERS_INFO_FILE);
+                     if(cJsonOut)
+                     {
+                        CcspTraceWarning(( "Updated json content is %s\n", cJsonOut));
+                        configUpdateStatus = writeToJson(cJsonOut, PARTNERS_INFO_FILE);
+                        free(cJsonOut);
+                     }
 					 if ( !configUpdateStatus)
 					 {
 						 CcspTraceWarning(( "Updated Value for %s partner\n",PartnerId));
@@ -1550,8 +1554,12 @@ ANSC_STATUS UpdateJsonParam
                                          cJSON_ReplaceItemInObject(paramObj, "UpdateSource", cJSON_CreateString(pSource));
 
                                          cJsonOut = cJSON_Print(json);
-                                         CcspTraceWarning(( "Updated json content is %s\n", cJsonOut));
-                                         configUpdateStatus = writeToJson(cJsonOut, BOOTSTRAP_INFO_FILE);
+                                         if(cJsonOut)
+                                         {
+                                            CcspTraceWarning(( "Updated json content is %s\n", cJsonOut));
+                                            configUpdateStatus = writeToJson(cJsonOut, BOOTSTRAP_INFO_FILE);
+                                            free(cJsonOut);
+                                         }
                                          if ( !configUpdateStatus)
                                          {
                                                  CcspTraceWarning(( "Bootstrap config update: %s, %s, %s, %s \n", pKey, pValue, PartnerId, pSource));
